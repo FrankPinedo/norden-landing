@@ -1,0 +1,270 @@
+/* ========== Proyecto destacado ========== */
+.featured {
+  --focus: var(--terracotta-light);
+  --ink-soft: var(--mist);
+  --ground: var(--carbon);
+  background: var(--carbon);
+  color: var(--paper);
+  padding-block: var(--s7);
+  scroll-margin-top: 0;
+}
+.featured__head {
+  display: grid;
+  gap: var(--s3);
+  padding-inline: var(--gutter);
+  margin-bottom: var(--s5);
+}
+.featured__head h2 {
+  font-size: clamp(3.2rem, 9vw, 9.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+.featured__head > div {
+  display: grid;
+  gap: var(--s2);
+}
+.featured__concept {
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+}
+.featured__stage {
+  position: relative;
+  aspect-ratio: 1 / 1.08;
+  overflow: hidden;
+  background: #111;
+}
+.room {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 700ms var(--ease-out),
+    visibility 700ms;
+}
+.room img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.05);
+  transition: transform 1400ms var(--ease-out);
+}
+.room.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+.room.is-active img {
+  transform: none;
+}
+.featured__plan {
+  padding: var(--s4) var(--gutter) 0;
+}
+.featured__plan h3 {
+  margin-bottom: 0.4rem;
+}
+
+.plan {
+  width: 100%;
+  max-width: 21rem;
+  height: auto;
+  margin: var(--s3) auto;
+  overflow: visible;
+  fill: none;
+  stroke: var(--paper);
+}
+.plan__zones path {
+  fill: transparent;
+  stroke: none;
+  pointer-events: all;
+  cursor: pointer;
+  transition: fill var(--base) ease;
+}
+.plan__zones .is-active {
+  fill: rgb(217 164 137 / 0.2);
+}
+.plan__fine {
+  stroke-width: 0.9;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.plan__walls {
+  stroke-width: 7;
+  stroke-linecap: square;
+  pointer-events: none;
+}
+.plan__names {
+  fill: var(--paper);
+  stroke: none;
+  font: 500 14px var(--sans);
+  text-anchor: middle;
+  pointer-events: none;
+}
+.plan__names .is-quiet {
+  fill: var(--mist);
+  font-size: 13px;
+  font-weight: 400;
+}
+.plan__cone {
+  opacity: 0;
+  pointer-events: none;
+  stroke: none;
+  fill: var(--terracotta-light);
+  transition: opacity var(--base) ease;
+}
+.plan__cone path {
+  opacity: 0.55;
+}
+.plan__cone.is-active {
+  opacity: 1;
+}
+.plan__north {
+  stroke: var(--terracotta-light);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+.plan__north .is-solid {
+  fill: var(--terracotta-light);
+}
+
+.rooms {
+  display: grid;
+}
+html:not(.js) .rooms,
+html:not(.js) .featured__plan > .muted {
+  display: none;
+}
+.rooms button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 3rem;
+  border-top: 1px solid rgb(247 246 242 / 0.18);
+  color: var(--mist);
+  text-align: left;
+  transition: color var(--fast) ease;
+}
+.rooms button span:first-child {
+  font: 400 var(--fs-3) / 1.2 var(--serif);
+  transition: transform var(--base) var(--ease-out);
+}
+.rooms button span:last-child {
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+}
+.rooms [aria-pressed='true'] {
+  color: var(--paper);
+}
+.rooms [aria-pressed='true'] span:first-child {
+  transform: translateX(1rem);
+}
+.rooms [aria-pressed='true'] {
+  background: linear-gradient(var(--terracotta-light), var(--terracotta-light)) 0 50% / 0.5rem 0.5rem no-repeat;
+}
+.rooms__text {
+  min-height: 5.5rem;
+  padding-top: var(--s2);
+  border-top: 1px solid rgb(247 246 242 / 0.18);
+}
+
+.featured__notes {
+  display: grid;
+  gap: var(--s5) var(--gap);
+  padding: var(--s6) var(--gutter) 0;
+}
+.featured__light {
+  margin-inline: calc(var(--gutter) * -1) 18vw;
+}
+.featured__light img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.featured__layout {
+  display: grid;
+  gap: var(--s2);
+  align-content: start;
+  justify-items: start;
+}
+.featured__layout .btn {
+  margin-top: var(--s2);
+}
+.featured__materials ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+  margin-top: var(--s3);
+}
+.featured__materials img {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+.featured__materials li span {
+  display: block;
+  line-height: 1.3;
+}
+.featured__materials li > span:first-of-type {
+  margin: 0.75rem 0 0.2rem;
+}
+@media (min-width: 768px) {
+  .featured__head {
+    grid-template-columns: 7fr 5fr;
+    align-items: end;
+    gap: var(--gap);
+  }
+  .featured__light {
+    margin: 0 0 0 calc(var(--gutter) * -1);
+  }
+  .featured__notes {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .featured__light {
+    grid-column: 1 / 6;
+    grid-row: 1 / 3;
+  }
+  .featured__light img {
+    height: 100%;
+  }
+  .featured__layout,
+  .featured__materials {
+    grid-column: 6 / 13;
+    padding-left: var(--gap);
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .featured__plan {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--s4);
+    align-content: start;
+  }
+  .plan {
+    grid-area: 1 / 1 / 5 / 2;
+    margin-top: 0;
+  }
+  .featured__plan > :not(.plan) {
+    grid-column: 2;
+  }
+}
+@media (min-width: 1024px) {
+  .featured__tour {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+  }
+  .featured__stage {
+    aspect-ratio: auto;
+    min-height: 46rem;
+  }
+  .featured__plan {
+    padding: 0 var(--gutter) 0 calc(var(--gutter) * 0.9);
+  }
+  .plan {
+    max-width: min(20rem, 100%);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .plan__zones path:not(.is-active):hover {
+    fill: rgb(247 246 242 / 0.1);
+  }
+  .rooms button:hover {
+    color: var(--paper);
+  }
+}
