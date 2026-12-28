@@ -1,0 +1,283 @@
+{
+  "hero-escalera": {
+    "width": 2400,
+    "height": 3600,
+    "widths": [
+      480,
+      768,
+      1080,
+      1500
+    ]
+  },
+  "estudio-umbral": {
+    "width": 2400,
+    "height": 3600,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "estudio-repisa": {
+    "width": 2400,
+    "height": 2400,
+    "widths": [
+      400,
+      700
+    ]
+  },
+  "servicio-residencial": {
+    "width": 2400,
+    "height": 1601,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "servicio-interiores": {
+    "width": 2400,
+    "height": 2197,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "servicio-comercial": {
+    "width": 2400,
+    "height": 2841,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "servicio-remodelacion": {
+    "width": 2400,
+    "height": 1800,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "casa-penasco": {
+    "width": 2400,
+    "height": 2778,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "casa-alero-1": {
+    "width": 2400,
+    "height": 1350,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800
+    ]
+  },
+  "casa-alero-2": {
+    "width": 2400,
+    "height": 3000,
+    "widths": [
+      800,
+      1400
+    ]
+  },
+  "refugio-cedro": {
+    "width": 2400,
+    "height": 3608,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "oficina-roble-1": {
+    "width": 2400,
+    "height": 1600,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800
+    ]
+  },
+  "oficina-roble-2": {
+    "width": 2400,
+    "height": 1600,
+    "widths": [
+      800,
+      1800
+    ]
+  },
+  "sala-calma": {
+    "width": 2400,
+    "height": 1600,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800
+    ]
+  },
+  "boutique-lino-1": {
+    "width": 2400,
+    "height": 3492,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "boutique-lino-2": {
+    "width": 2400,
+    "height": 3600,
+    "widths": [
+      800,
+      1400
+    ]
+  },
+  "cocina-veta": {
+    "width": 2400,
+    "height": 3600,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "bano-arcilla-1": {
+    "width": 2400,
+    "height": 3600,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800
+    ]
+  },
+  "bano-arcilla-2": {
+    "width": 2400,
+    "height": 1600,
+    "widths": [
+      800,
+      1400
+    ]
+  },
+  "bano-arcilla-3": {
+    "width": 2400,
+    "height": 3600,
+    "widths": [
+      800,
+      1400
+    ]
+  },
+  "dormitorio-alba": {
+    "width": 2400,
+    "height": 3600,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "umbral-sala": {
+    "width": 2400,
+    "height": 1800,
+    "widths": [
+      640,
+      1000,
+      1600,
+      2200
+    ]
+  },
+  "umbral-galeria": {
+    "width": 2400,
+    "height": 3200,
+    "widths": [
+      640,
+      1000,
+      1600
+    ]
+  },
+  "umbral-acceso": {
+    "width": 2400,
+    "height": 3200,
+    "widths": [
+      640,
+      1000,
+      1600
+    ]
+  },
+  "umbral-patio": {
+    "width": 2400,
+    "height": 3600,
+    "widths": [
+      640,
+      1000,
+      1600
+    ]
+  },
+  "umbral-luz": {
+    "width": 2400,
+    "height": 3600,
+    "widths": [
+      480,
+      900,
+      1200
+    ]
+  },
+  "material-hormigon": {
+    "width": 2400,
+    "height": 3600,
+    "widths": [
+      400,
+      800
+    ]
+  },
+  "material-madera": {
+    "width": 1000,
+    "height": 1300,
+    "widths": [
+      400,
+      800
+    ]
+  },
+  "material-travertino": {
+    "width": 2400,
+    "height": 3600,
+    "widths": [
+      400,
+      800
+    ]
+  },
+  "proceso-maqueta": {
+    "width": 2400,
+    "height": 1600,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "contacto-luz": {
+    "width": 2400,
+    "height": 2112,
+    "widths": [
+      640,
+      1000,
+      1600,
+      2200
+    ]
+  }
+}
