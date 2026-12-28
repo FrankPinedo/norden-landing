@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite';
+import { SITE } from './src/config/site.js';
 
 /**
  * El HTML se genera en compilación a partir de src/templates y src/data:
@@ -7,12 +8,9 @@ import { defineConfig } from 'vite';
 const pages = { 'index.html': 'renderHome', 'legal.html': 'renderLegal' };
 
 function staticPages() {
-  let siteUrl = '';
+  const siteUrl = SITE.url;
   return {
     name: 'norden-static-pages',
-    async configResolved() {
-      siteUrl = (process.env.SITE_URL ?? '').replace(/\/+$/, '');
-    },
     transformIndexHtml: {
       order: 'pre',
       async handler(_html, ctx) {
