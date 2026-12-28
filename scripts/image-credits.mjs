@@ -6,7 +6,7 @@ const manifest = await read('scripts/images.manifest.json');
 const generated = await read('src/data/images.generated.json');
 const rows = manifest
   .filter((m) => generated[m.slug])
-  .map((m) => `| \`${m.slug}\` | [${m.author}](https://unsplash.com/@${m.user}) | [${m.id}](https://unsplash.com/photos/${m.id}) |${m.crop ? ' Sí' : ' No'} |`);
+  .map((m) => `| \`${m.slug}\` | [${m.author}](https://unsplash.com/@${m.user}) | [${m.id}](https://unsplash.com/photos/${m.id}) | ${[m.crop && 'Recorte', m.tone && 'Color'].filter(Boolean).join(' y ') || 'Ninguna'} |`);
 
 await writeFile(
   'docs/IMAGENES.md',
@@ -22,9 +22,9 @@ Límites que conviene recordar:
 - La licencia de la foto no cubre marcas, obras o edificios reconocibles que aparezcan en ella. Se descartaron los edificios famosos.
 - Los proyectos de NÓRDEN son conceptuales. Las fotos ilustran una idea y no muestran obras del estudio. Al adaptar la web a un cliente real hay que sustituirlas por sus propias fotos.
 
-Cada foto se sirve en AVIF y WebP, en varios anchos, desde \`public/images/\`. Los originales quedan en \`images-src/\`, fuera del repositorio.
+Cada foto se sirve en AVIF y WebP, en varios anchos, desde \`public/images/\`. Los originales quedan en \`images-src/\`, fuera del repositorio. «Color» indica un ajuste suave de saturación o temperatura para igualar la colección; no se añade ni se quita nada de la escena.
 
-| Archivo | Autor | Foto | Recorte propio |
+| Archivo | Autor | Foto | Edición propia |
 |---|---|---|---|
 ${rows.join('\n')}
 

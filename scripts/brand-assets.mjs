@@ -17,15 +17,14 @@ const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 await page.setContent(`<!doctype html><style>
   @font-face{font-family:'Hedvig';src:url(${serif})} @font-face{font-family:'Schibsted';src:url(${sans})}
   ${css}
-  :root{--serif:'Hedvig';--sans:'Schibsted';--paper:#f7f6f2;--terracotta:#a66b50}
-  *{margin:0;box-sizing:border-box}
-  body{position:relative;width:1200px;height:630px;overflow:hidden;background:#e9e2d8;color:#20211f;font-family:'Schibsted'}
-  i{position:absolute;top:0;height:100%;background:#f7f6f2;transform:skewX(-31deg)}
+  :root{--serif:'Hedvig';--sans:'Schibsted';--paper:#f5f2ec;--terracotta:#a36f54}
+  *{margin:0;box-sizing:border-box} .sr-only{display:none}
+  body{position:relative;width:1200px;height:630px;overflow:hidden;background:#e5ded3;color:#252522;font-family:'Schibsted'}
   img{position:absolute;right:0;top:0;width:450px;height:630px;object-fit:cover}
   .l{position:absolute;left:64px;top:64px} .l .logo{font-size:46px}
-  h1{position:absolute;left:64px;bottom:118px;font:400 78px/1.02 'Hedvig';letter-spacing:-.03em}
-  p{position:absolute;left:64px;bottom:60px;font-size:25px;color:#5b5a53}
-</style><i style="left:150px;width:80px"></i><i style="left:290px;width:210px"></i><i style="left:560px;width:60px"></i>
+  h1{position:absolute;left:64px;bottom:118px;font:400 78px/1.02 'Hedvig';letter-spacing:-.022em}
+  p{position:absolute;left:64px;bottom:60px;font-size:25px;color:#5e564d}
+</style>
 <img src="${photo}"><div class="l">${logo()}</div><h1>Diseñamos<br>espacios que<br>transforman<br>experiencias.</h1><p>Arquitectura y diseño de interiores</p>`);
 await page.evaluate(() => document.fonts.ready);
 await page.waitForTimeout(200);

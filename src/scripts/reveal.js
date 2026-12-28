@@ -3,7 +3,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 function countUp(el) {
   const target = Number(el.dataset.count);
   const start = performance.now();
-  const duration = 900 + target * 12;
+  const duration = 900;
   const tick = (now) => {
     const t = Math.min((now - start) / duration, 1);
     el.textContent = Math.round(target * (1 - (1 - t) ** 4));
@@ -25,7 +25,7 @@ export function initReveal() {
   };
 
   // El margen superior enorme da por visto lo que se saltó (enlaces a secciones, desplazamiento rápido, recarga).
-  once('[data-reveal], [data-rise], [data-steps]', (el) => el.classList.add('is-in'), { rootMargin: '99999px 0px -12% 0px' });
+  once('[data-reveal], [data-steps]', (el) => el.classList.add('is-in'), { rootMargin: '99999px 0px -6% 0px' });
   once(
     '[data-counters]',
     (list) => {

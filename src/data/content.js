@@ -1,4 +1,5 @@
 import { MESSAGES } from '../config/site.js';
+import { projects } from './projects.js';
 
 export const nav = [
   { href: '#servicios', label: 'Servicios' },
@@ -14,11 +15,11 @@ export const differentiators = [
   },
   {
     title: 'Un mismo equipo, de la planta al tirador',
-    text: 'Arquitectura e interiorismo se dibujan a la vez, para que nada parezca añadido.',
+    text: 'La casa y sus muebles se dibujan a la vez: los enchufes caen donde van las lámparas.',
   },
   {
     title: 'Materiales que envejecen bien',
-    text: 'Piedra, madera, cal y hormigón: pocos, honestos y fáciles de mantener.',
+    text: 'Piedra, madera, cal y hormigón: pocos, y que se reparen sin sustituirse.',
   },
 ];
 
@@ -50,7 +51,7 @@ export const services = [
     name: 'Diseño de espacios comerciales',
     image: 'servicio-comercial',
     alt: 'Tienda luminosa con cerramiento de vidrio translúcido y un gran arco de hormigón',
-    text: 'Locales, oficinas y restaurantes que explican una marca sin necesidad de decirlo.',
+    text: 'Locales, oficinas y restaurantes ordenados por cómo entra, espera y compra tu cliente.',
     details: ['Recorrido del cliente', 'Identidad en el espacio', 'Planificación de apertura'],
     cta: 'Consultar por mi negocio',
     message: MESSAGES.comercial,
@@ -60,8 +61,8 @@ export const services = [
     id: 'remodelacion',
     name: 'Remodelación y renovación',
     image: 'servicio-remodelacion',
-    alt: 'Habitación antigua por rehabilitar: yeso desprendido, listones a la vista y sol entrando por la ventana',
-    text: 'Leemos lo que ya existe, conservamos lo valioso y cambiamos lo que no te deja vivir bien.',
+    alt: 'Salón reformado visto a través de un arco conservado, con puerta antigua de vidrio y suelo de roble',
+    text: 'Conservamos lo que vale de tu casa, como un arco o una puerta, y resolvemos lo que estorba.',
     details: ['Diagnóstico del espacio', 'Obra por etapas', 'Control de presupuesto'],
     cta: 'Consultar por una remodelación',
     message: MESSAGES.remodelacion,
@@ -69,11 +70,11 @@ export const services = [
   },
 ];
 
-/** Cifras ilustrativas: se rotulan como tales en la página. */
+/** Las cifras se calculan con los datos de la galería: no pueden contradecirla. */
 export const stats = [
-  { value: 10, label: 'proyectos conceptuales', note: 'nueve en la galería y uno en detalle' },
-  { value: 42, label: 'espacios diseñados', note: 'contando cada estancia dibujada' },
-  { value: 4, label: 'especialidades', note: 'de la casa nueva a la renovación' },
+  { value: projects.length, label: 'proyectos conceptuales', note: 'los de la galería; Casa Umbral se presenta aparte' },
+  { value: projects.reduce((sum, p) => sum + p.area, 0), label: 'metros cuadrados', note: 'la suma de esos proyectos, sobre plano' },
+  { value: services.length, label: 'servicios', note: 'de la casa nueva a la remodelación' },
 ];
 
 export const process = [

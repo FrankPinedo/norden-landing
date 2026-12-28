@@ -1,106 +1,57 @@
 /*
- * Un gesto principal: la luz del hero entra y avanza con el desplazamiento.
- * El resto acompaña. Sin JavaScript todo es visible desde el inicio.
+ * Un solo gesto de entrada: la fotografía del Hero se abre como una persiana.
+ * El resto del movimiento responde a una acción o explica un cambio de estado.
+ * Sin JavaScript todo es visible desde el inicio.
  */
 @media (prefers-reduced-motion: no-preference) {
-  .hero__sun i {
-    animation: sun-in 1500ms var(--ease-out) both;
-    animation-delay: var(--d, 0ms);
-  }
-  .hero__sun i:nth-child(3) { --d: 60ms; }
-  .hero__sun i:nth-child(2) { --d: 200ms; }
-  .hero__sun i:nth-child(1) { --d: 300ms; }
-  @keyframes sun-in {
-    from {
-      opacity: 0;
-      transform: translateX(28vw) skewX(-31deg);
-    }
+  /* Parte ya visible en su mayor parte: no retrasa la imagen principal (LCP) */
+  .hero__photo picture {
+    animation: open 1100ms var(--ease-out) both;
   }
   .hero__photo img {
-    animation: settle 1800ms var(--ease-out) both;
+    animation: settle 1400ms var(--ease-out) both;
+  }
+  @keyframes open {
+    from {
+      clip-path: inset(0 0 34% 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
   }
   @keyframes settle {
     from {
-      transform: scale(1.06);
-    }
-  }
-  /* El sol se mueve: las franjas se desplazan mientras se baja */
-  @supports (animation-timeline: scroll()) {
-    .hero__sun {
-      animation: sun-travel linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 100vh;
-    }
-    @keyframes sun-travel {
-      to {
-        transform: translateX(-14%);
-      }
-    }
-    .contact__photo img {
-      animation: drift linear both;
-      animation-timeline: view();
-    }
-    @keyframes drift {
-      from { transform: scale(1.12) translateY(-4%); }
-      to { transform: scale(1.12) translateY(4%); }
+      transform: scale(1.04);
     }
   }
 
-  /*
-   * Fotografías: se abren como una persiana. Es una cortina superpuesta y no
-   * un clip-path porque Chrome no carga imágenes diferidas mientras están recortadas.
-   */
-  .js [data-reveal] {
-    position: relative;
-    overflow: hidden;
-  }
-  .js [data-reveal]::before {
-    content: '';
-    position: absolute;
-    z-index: 1;
-    inset: -1px;
-    background: var(--ground, var(--paper));
-    transform: scaleY(0);
-    transform-origin: 50% 100%;
-    transition: transform 1100ms var(--ease-out);
-    pointer-events: none;
-  }
-  .js [data-reveal]:not(.is-in)::before {
-    transform: none;
-  }
-  .js [data-reveal] img {
-    transition: transform 1500ms var(--ease-out);
-  }
-  .js [data-reveal]:not(.is-in) img {
-    transform: scale(1.08);
-  }
-  .js [data-rise] {
-    transition:
-      opacity 700ms var(--ease-out),
-      transform var(--slow) var(--ease-out);
-  }
-  .js [data-rise]:not(.is-in) {
-    opacity: 0;
-    transform: translateY(1.75rem);
-  }
+  /* Fotografías grandes: un fundido corto. En móvil no hay entradas. */
+  @media (min-width: 768px) {
+    .js [data-reveal] {
+      transition: opacity 700ms var(--ease-out);
+    }
+    .js [data-reveal]:not(.is-in) {
+      opacity: 0;
+    }
 
-  /* Los croquis del proceso se dibujan */
-  .js [data-steps] .is-new path:not(.is-dash),
-  .js [data-steps] .is-new circle {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
+    /* Los croquis se dibujan: cada etapa añade información a la anterior */
+    .js [data-steps] .is-new path:not(.is-dash),
+    .js [data-steps] .is-new circle {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+    .js [data-steps].is-in .is-new path:not(.is-dash),
+    .js [data-steps].is-in .is-new circle {
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 1000ms var(--ease-in-out) calc(var(--i, 0) * 160ms);
+    }
+    [data-steps] li:nth-child(2) { --i: 1; }
+    [data-steps] li:nth-child(3) { --i: 2; }
+    [data-steps] li:nth-child(4) { --i: 3; }
   }
-  .js [data-steps].is-in .is-new path:not(.is-dash),
-  .js [data-steps].is-in .is-new circle {
-    stroke-dashoffset: 0;
-    transition: stroke-dashoffset 1400ms var(--ease-in-out) calc(var(--i, 0) * 260ms);
-  }
-  [data-steps] li:nth-child(2) { --i: 1; }
-  [data-steps] li:nth-child(3) { --i: 2; }
-  [data-steps] li:nth-child(4) { --i: 3; }
 
   .lightbox__stage img.is-entering {
-    animation: photo-in 420ms var(--ease-out);
+    animation: photo-in 300ms var(--ease-out);
   }
   @keyframes photo-in {
     from {
@@ -109,13 +60,14 @@
     }
   }
 
+  /* Filtros: las piezas que siguen se recolocan; lo demás se funde */
   ::view-transition-group(*) {
-    animation-duration: 480ms;
-    animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
+    animation-duration: 380ms;
+    animation-timing-function: var(--ease-in-out);
   }
   ::view-transition-old(root),
   ::view-transition-new(root) {
-    animation: none;
+    animation-duration: 240ms;
   }
 }
 
@@ -124,35 +76,19 @@
   html {
     scroll-behavior: auto;
   }
-  .sunlit img,
+  .project__photo img,
   .room img,
   .arrow,
   .btn,
-  .menu,
   .rooms button span:first-child,
   .floating a {
     transition-property: opacity, visibility, background-color;
   }
-  .sunlit:hover img,
-  .service:hover .sunlit img,
+  .project:hover .project__photo img,
+  .project:hover .arrow,
   .link:hover .arrow,
   .room img,
   .btn:active {
-    transform: none;
-  }
-  .btn::before {
-    transform: none;
-    opacity: 0;
-    transition: opacity var(--fast) ease;
-  }
-  .btn:hover::before {
-    transform: none;
-    opacity: 1;
-  }
-  .sunlit::after {
-    display: none;
-  }
-  .menu:not(.is-open) {
     transform: none;
   }
   .header__bar::before,

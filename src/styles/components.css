@@ -7,6 +7,9 @@
   letter-spacing: 0.06em;
   white-space: nowrap;
 }
+.logo__glyphs::before {
+  content: attr(data-text);
+}
 .logo__o {
   position: relative;
   display: inline-block;
@@ -34,30 +37,20 @@
   --bg: var(--carbon);
   --fg: var(--paper);
   position: relative;
-  isolation: isolate;
-  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.7rem;
-  min-height: 3.5rem;
-  padding: 0.75rem 1.75rem;
+  min-height: 3.25rem;
+  padding: 0.7rem 1.6rem;
   background: var(--bg);
   color: var(--fg);
   font-weight: 500;
   line-height: 1.2;
   text-decoration: none;
-  transition: transform var(--fast) var(--ease-out);
-}
-/* Al pasar el cursor, una franja de luz cruza el botón */
-.btn::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: -1px -30%;
-  background: var(--sweep, var(--terracotta-ink));
-  transform: translateX(-105%) skewX(-24deg);
-  transition: transform 520ms var(--ease-out);
+  transition:
+    background-color var(--base) ease,
+    transform var(--fast) var(--ease-out);
 }
 .btn:active {
   transform: scale(0.98);
@@ -65,12 +58,6 @@
 .btn--light {
   --bg: var(--paper);
   --fg: var(--carbon);
-  --sweep: var(--terracotta-light);
-}
-.btn--paper {
-  --bg: var(--paper);
-  --fg: var(--carbon);
-  --sweep: var(--sand-deep);
 }
 .link {
   display: inline-flex;
@@ -95,54 +82,17 @@
   transition: transform var(--base) var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) {
-  .btn:hover::before {
-    transform: translateX(0) skewX(-24deg);
+  .btn:hover {
+    --bg: var(--terracotta-ink);
   }
-  .link:hover > span:not(.sr-only) {
-    background-size: 0 1px;
-    background-position: 100% 100%;
+  .btn--light:hover {
+    --bg: var(--sand);
+  }
+  .link:hover {
+    color: var(--accent, var(--terracotta-ink));
   }
   .link:hover .arrow {
     transform: translateX(0.4rem);
-  }
-}
-
-/* ---------- Fotografía con luz al pasar ---------- */
-.sunlit {
-  position: relative;
-  overflow: hidden;
-}
-.sunlit img {
-  transition: transform 1100ms var(--ease-out);
-}
-.sunlit::after {
-  content: '';
-  position: absolute;
-  inset: 0 -20%;
-  background: linear-gradient(
-    105deg,
-    transparent 38%,
-    rgb(255 246 230 / 0.26) 38.4% 46%,
-    transparent 46.4% 49%,
-    rgb(255 246 230 / 0.2) 49.4% 58%,
-    transparent 58.4%
-  );
-  transform: translateX(-75%);
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    transform 1100ms var(--ease-out),
-    opacity 400ms ease;
-}
-@media (hover: hover) and (pointer: fine) {
-  .sunlit:hover img,
-  .service:hover .sunlit img {
-    transform: scale(1.03);
-  }
-  .sunlit:hover::after,
-  .service:hover .sunlit::after {
-    transform: none;
-    opacity: 1;
   }
 }
 
@@ -150,8 +100,8 @@
 .floating {
   position: fixed;
   z-index: 40;
-  right: max(1rem, env(safe-area-inset-right));
-  bottom: max(1rem, env(safe-area-inset-bottom));
+  right: calc(1rem + env(safe-area-inset-right));
+  bottom: calc(1rem + env(safe-area-inset-bottom));
   display: grid;
   gap: 0.5rem;
   justify-items: center;
@@ -159,8 +109,8 @@
 .floating a {
   display: grid;
   place-items: center;
-  width: 3.5rem;
-  height: 3.5rem;
+  width: 3.25rem;
+  height: 3.25rem;
   transition:
     opacity var(--base) var(--ease-out),
     transform var(--base) var(--ease-out),
@@ -170,15 +120,13 @@
 .floating__wa {
   background: var(--terracotta-ink);
   color: var(--paper);
-  font-size: 1.4rem;
-  box-shadow: 0 0 0 1px rgb(247 246 242 / 0.35);
+  font-size: 1.35rem;
 }
 .floating .floating__top {
-  width: 2.75rem;
-  height: 2.75rem;
   background: var(--paper);
   color: var(--carbon);
-  box-shadow: 0 0 0 1px rgb(32 33 31 / 0.18);
+  outline-offset: 2px;
+  box-shadow: inset 0 0 0 1px var(--sand-deep);
 }
 .floating__top svg {
   height: 1.3rem;
@@ -187,11 +135,23 @@
 .js .floating.is-contact .floating__wa {
   opacity: 0;
   visibility: hidden;
-  transform: translateY(0.75rem);
+  transform: translateY(0.5rem);
+}
+/* Móvil: un solo botón a la vez en la misma esquina */
+@media (max-width: 767px) {
+  .floating a {
+    grid-area: 1 / 1;
+  }
+  .js .floating:not(.is-contact) .floating__top {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 /* Sin WhatsApp al lado, «volver arriba» baja a la esquina */
-.floating.is-contact.is-visible .floating__top {
-  transform: translateY(4rem);
+@media (min-width: 768px) {
+  .floating.is-contact.is-visible .floating__top {
+    transform: translateY(3.75rem);
+  }
 }
 @media (hover: hover) and (pointer: fine) {
   .floating__wa:hover {

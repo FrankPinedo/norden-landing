@@ -19,8 +19,8 @@ export const SITE = {
   title: 'NÓRDEN | Estudio de arquitectura y diseño de interiores',
   description:
     'Arquitectura e interiorismo contemporáneo para crear espacios funcionales, auténticos y atemporales. Viviendas, locales, oficinas y remodelaciones.',
-  /** Lo define el flujo de publicación (variable SITE_URL). Sin ella no se emite canonical. */
-  url: (process.env.SITE_URL ?? '').replace(/\/+$/, ''),
+  /** Dominio público: SITE_URL o, en Netlify, su variable URL. Sin ninguna no se emite canonical ni sitemap. */
+  url: (process.env.SITE_URL || (process.env.NETLIFY && process.env.URL) || '').replace(/\/+$/, ''),
 };
 
 export const MESSAGES = {

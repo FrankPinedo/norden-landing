@@ -45,4 +45,4 @@ export const waTextLink = (label, message) =>
 
 /** Logotipo: la tilde de la Ó es la aguja que marca el norte en un plano. */
 export const logo = (className = '') =>
-  `<span class="logo ${className}" role="img" aria-label="NÓRDEN"><span aria-hidden="true">N<span class="logo__o">O<svg viewBox="0 0 12 26" focusable="false"><path d="M6 0 0 26l6-4.500z" fill="currentColor"/><path d="M6 0l6 26-6-4.500z" fill="none" stroke="currentColor" stroke-width=".9" stroke-linejoin="round"/></svg></span>RDEN</span></span>`;
+  `<span class="logo ${className}"><span aria-hidden="true"><span class="logo__glyphs" data-text="N"></span><span class="logo__o"><span class="logo__glyphs" data-text="O"></span><svg viewBox="0 0 12 26" focusable="false"><path d="M6 0 0 26l6-4.500z" fill="currentColor"/><path d="M6 0l6 26-6-4.500z" fill="none" stroke="currentColor" stroke-width=".9" stroke-linejoin="round"/></svg></span><span class="logo__glyphs" data-text="RDEN"></span></span><span class="sr-only">NÓRDEN</span></span>`;

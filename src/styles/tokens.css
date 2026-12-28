@@ -26,28 +26,28 @@
 }
 
 :root {
-  /* Color: tres campos (papel, carbón, terracota) y sus tintas */
-  --paper: #f7f6f2;
-  --sand: #e9e2d8;
-  --sand-deep: #ddd3c5;
-  --carbon: #20211f;
-  --carbon-soft: #2c2d2a;
-  --grey: #77766f; /* solo trazos y texto grande */
-  --ink-soft: #5b5a53; /* gris de lectura: 6,4:1 sobre papel */
-  --terracotta: #a66b50; /* campos y trazos */
-  --terracotta-ink: #8a4e35; /* texto y botones */
-  --terracotta-light: #d9a489; /* acento sobre carbón */
-  --mist: #bbb6ab; /* texto secundario sobre carbón */
-  --rule: color-mix(in srgb, currentColor 22%, transparent);
+  /* Color: cinco tonos base y las tintas que necesitan para leerse */
+  --paper: #f5f2ec; /* Ivory */
+  --sand: #e5ded3;
+  --sand-deep: #d6ccbe; /* filetes sobre claro */
+  --carbon: #252522; /* Charcoal */
+  --grey: #82796e; /* Stone: solo trazos, 3,8:1 sobre Ivory */
+  --ink-soft: #5e564d; /* Stone para texto: 6,4:1 sobre Ivory, 5,4:1 sobre Sand */
+  --mist: #bdb4a7; /* Stone sobre Charcoal: 7,5:1 */
+  --terracotta: #a36f54; /* solo trazos, 3,8:1 sobre Ivory */
+  --terracotta-ink: #80482f; /* texto y foco: 6,5:1 sobre Ivory */
+  --terracotta-light: #d3a089; /* acento sobre Charcoal: 6,7:1 */
+  --rule: rgb(245 242 236 / 0.18); /* filetes sobre oscuro */
 
-  /* Tipografía */
+  /* Tipografía: cinco cuerpos de serif, dos de sans y una entradilla */
   --serif: 'Hedvig Letters Serif', 'Serif reserva', Georgia, serif;
   --sans: 'Schibsted Grotesk', 'Sans reserva', Arial, sans-serif;
-  --fs-hero: clamp(2.7rem, 6.4vw, 7.75rem);
-  --fs-1: clamp(2.15rem, 4.3vw, 4.5rem);
-  --fs-2: clamp(1.6rem, 2.3vw, 2.35rem);
-  --fs-3: clamp(1.3rem, 1.5vw, 1.55rem);
-  --fs-lead: clamp(1.1rem, 1.25vw, 1.3rem);
+  --fs-hero: 2.75rem;
+  --fs-0: clamp(2.5rem, 5vw, 5.25rem);
+  --fs-1: clamp(2rem, 3.7vw, 3.75rem);
+  --fs-2: clamp(1.55rem, 2.1vw, 2.1rem);
+  --fs-3: clamp(1.3rem, 1.5vw, 1.45rem);
+  --fs-lead: clamp(1.1rem, 1.25vw, 1.25rem);
   --fs-body: 1.0625rem;
   --fs-small: 0.9375rem;
 
@@ -57,8 +57,8 @@
   --s3: 1.5rem;
   --s4: 2.5rem;
   --s5: 4rem;
-  --s6: clamp(4.5rem, 8vw, 8rem);
-  --s7: clamp(5.5rem, 11vw, 11rem);
+  --s6: clamp(3.5rem, 6.5vw, 6.5rem);
+  --s7: clamp(4.5rem, 9vw, 9rem);
   --gutter: clamp(1.25rem, 4vw, 5rem);
   --gap: clamp(1rem, 2vw, 2rem);
 
@@ -70,5 +70,11 @@
   --slow: 900ms;
 
   --header: 4.5rem;
+}
+@media (min-width: 768px) {
+  :root {
+    /* El alto también cuenta: en portátiles bajos el titular no empuja los botones fuera */
+    --fs-hero: clamp(2.5rem, min(6.6vw, 11.5svh), 6.5rem);
+  }
 }
 /* Puntos de corte: 640 (móvil grande) · 768 (tableta) · 1024 (portátil) · 1100 (cabecera completa) */

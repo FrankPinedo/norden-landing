@@ -88,27 +88,25 @@
   gap: var(--s4);
   height: 100dvh;
   overflow-y: auto;
-  padding: calc(var(--header) + 8vh) var(--gutter) max(2rem, env(safe-area-inset-bottom));
-  background: linear-gradient(112deg, var(--paper) 46%, var(--sand) 46.1% 58%, var(--paper) 58.1% 63%, var(--sand) 63.1%);
+  padding: calc(var(--header) + 1.5rem) var(--gutter) calc(1.5rem + env(safe-area-inset-bottom));
+  background: var(--paper);
   visibility: hidden;
   opacity: 0;
-  transform: translateY(-1.5rem);
   transition:
-    opacity 240ms var(--ease-out),
-    transform 240ms var(--ease-out),
-    visibility 240ms;
+    opacity 180ms ease,
+    visibility 180ms;
 }
 .menu.is-open {
   visibility: visible;
   opacity: 1;
-  transform: none;
-  transition-duration: 380ms;
+  transition-duration: 240ms;
 }
 .menu li a {
   display: block;
-  padding: 0.35rem 0;
-  font: 400 clamp(2.4rem, 11vw, 4rem) / 1.15 var(--serif);
-  letter-spacing: -0.02em;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--sand-deep);
+  font: 400 clamp(1.9rem, 8vw, 2.75rem) / 1.15 var(--serif);
+  letter-spacing: -0.01em;
   text-decoration: none;
 }
 .menu .btn {
@@ -167,12 +165,5 @@
   .header__wa:hover {
     background: var(--carbon);
     color: var(--paper);
-  }
-}
-
-/* En tableta el botón cae sobre la foto de portada: fondo propio para que siempre se distinga */
-@media (min-width: 768px) {
-  .burger {
-    background: var(--paper);
   }
 }

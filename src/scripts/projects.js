@@ -32,7 +32,7 @@ export function initProjects(openProject) {
   // Móvil: despliega el resto y lleva el foco al primer proyecto nuevo.
   document.querySelector('[data-more]').addEventListener('click', () => {
     grid.classList.add('is-expanded');
-    cards[5].querySelector('[data-open]').focus({ preventScroll: true });
+    cards[4].querySelector('[data-open]').focus({ preventScroll: true });
   });
 
   grid.addEventListener('click', (e) => {

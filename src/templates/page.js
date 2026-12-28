@@ -11,7 +11,7 @@ const head = ({ title, description, path = '', robots = 'index, follow', extra =
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <meta name="robots" content="${robots}">
-  <meta name="theme-color" content="#EAE4DA">
+  <meta name="theme-color" content="#E5DED3">
   ${SITE.url ? `<link rel="canonical" href="${SITE.url}/${path}">` : ''}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -53,7 +53,7 @@ export const renderHome = () => `<!doctype html>
   <meta property="og:image" content="${SITE.url ? `${SITE.url}/` : ''}og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Escalera de madera atravesada por franjas de sol, con el nombre NÓRDEN">
+  <meta property="og:image:alt" content="Escalera de acero y madera iluminada por el sol, junto al nombre NÓRDEN">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">${JSON.stringify(jsonLd()).replace(/</g, '\\u003c')}</script>`,
 })}
@@ -81,7 +81,7 @@ export const renderLegal = () => `<!doctype html>
 </head>
 <body class="legal-page">
 <a class="skip" href="#contenido">Saltar al contenido</a>
-<header class="legal-header"><a href="./index.html" aria-label="NÓRDEN, volver al inicio">${logo()}</a><a class="link" href="./index.html"><span>Volver al inicio</span></a></header>
+<header class="legal-header"><a href="./index.html">${logo()}<span class="sr-only">, volver al inicio</span></a><a class="link" href="./index.html"><span>Volver al inicio</span></a></header>
 <main id="contenido" class="legal" tabindex="-1">
   <h1>Aviso legal, privacidad y créditos</h1>
   <section id="aviso"><h2>Aviso legal</h2>
@@ -90,7 +90,7 @@ export const renderLegal = () => `<!doctype html>
   <section id="privacidad"><h2>Privacidad</h2>
     <p>Esta web no usa cookies, formularios, analítica ni servicios de terceros incrustados. Las tipografías y las imágenes se sirven desde el propio sitio.</p>
     <p>Al pulsar un enlace de WhatsApp o de una red social sales a un servicio externo, que aplica su propia política de privacidad. El mensaje no se envía hasta que tú lo confirmas en WhatsApp.</p>
-    <p>Como cualquier alojamiento web, GitHub Pages puede registrar datos técnicos de la visita, como la dirección IP.</p></section>
+    <p>Como cualquier alojamiento web, el servidor puede registrar datos técnicos de la visita, como la dirección IP.</p></section>
   <section id="creditos"><h2>Créditos fotográficos</h2>
     <p>Fotografías publicadas en Unsplash bajo la <a href="https://unsplash.com/es/licencia" target="_blank" rel="noopener noreferrer">Licencia de Unsplash</a>. Sus autores no tienen relación con esta marca ni con los proyectos descritos.</p>
     <ul class="credits">

@@ -35,7 +35,14 @@ async function original({ slug, photo }) {
 async function build(entry) {
   const file = await original(entry);
   // «crop» recorta el original (en píxeles) antes de generar variantes.
-  const open = () => (entry.crop ? sharp(file).extract(entry.crop) : sharp(file));
+  // «tone» iguala la colección: `saturation` (1 = original) y `warm` (0.03 = un 3 % más cálida).
+  const open = () => {
+    let img = entry.crop ? sharp(file).extract(entry.crop) : sharp(file);
+    const { saturation = 1, warm = 0 } = entry.tone ?? {};
+    if (saturation !== 1) img = img.modulate({ saturation });
+    if (warm) img = img.linear([1 + warm, 1 - warm * 0.4, 1 - warm * 1.5], [0, 0, 0]);
+    return img;
+  };
   const { width, height } = entry.crop ?? (await sharp(file).metadata());
   const widths = entry.widths.filter((w) => w <= width);
   await Promise.all(
