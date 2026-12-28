@@ -120,12 +120,6 @@ html:not(.js) .project__cta {
     width: 100%;
     margin-top: var(--s4);
   }
-  .project__photo {
-    width: calc(100% + var(--gutter));
-  }
-  .project:nth-child(even) .project__photo {
-    margin-left: calc(var(--gutter) * -1);
-  }
   .project.is-wide {
     --h: 64vw;
   }

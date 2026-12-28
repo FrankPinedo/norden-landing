@@ -1,6 +1,6 @@
 # Revisión final: segunda iteración
 
-28 de diciembre de 2026. Compara el commit `0a2b02b` con la versión actual. La web **no está publicada**.
+28 de diciembre de 2026. Compara el commit `0a2b02b` con la versión actual.
 
 ## 1. Problemas encontrados
 
@@ -27,7 +27,7 @@ El detalle está en [`DESIGN_AUDIT.md`](DESIGN_AUDIT.md). Los críticos fueron:
 
 ## 3. Cambios visuales
 
-- **Hero:** fondo arena liso; foto a la derecha hasta el borde, que baja sobre la sección siguiente.
+- **Hero:** fondo arena liso; foto a la derecha hasta el borde, nivelada con el final de la sección.
 - **Nosotros:** principios en lista junto a una sola foto.
 - **Servicios:** dos columnas escalonadas y continuas.
 - **Proyectos:** Sala Calma abre la galería, con proporciones variables y pie uniforme.
@@ -71,6 +71,7 @@ Todas proceden de Unsplash, con licencia gratuita comprobada en la página de ca
 ## 7. Mejoras responsive
 
 - **Primera pantalla móvil:** titular, propuesta, dos acciones y parte de la foto.
+- **Fotos:** centradas, con el mismo margen que el texto. En la versión intermedia alternaban izquierda y derecha y parecían descolocadas.
 - **Menú:** fondo liso, filas grandes y WhatsApp al alcance del pulgar.
 - **Galería:** cuatro proyectos iniciales y botón para ver los nueve.
 - **Flotantes:** uno a la vez, separados de la zona segura del teléfono.
@@ -130,11 +131,10 @@ La interacción más lenta tarda 96 ms con la CPU cuatro veces más lenta. Es un
 - Guardar el filtro elegido en la dirección (menor).
 - Cambiar número, correo y fotografías al adaptar la web a un cliente.
 
-## 13. Estado para Netlify
+## 13. Publicación
 
-**Preparada y sin publicar.**
+El destino elegido es **GitHub Pages**, junto al portafolio del autor.
 
-- `netlify.toml` define comando, carpeta, Node 22, caché y dos cabeceras de seguridad.
-- Se simuló la compilación con las variables de Netlify: canonical, tarjeta social, `robots.txt` y sitemap salen con el dominio correcto. No se ha probado en Netlify.
-- Todas las rutas son relativas.
-- Se eliminó el flujo que publicaba en GitHub Pages al subir cambios. En su lugar queda uno que solo ejecuta pruebas.
+- `deploy.yml` prueba, compila y publica con cada cambio en `main`.
+- `netlify.toml` se conserva como alternativa. Se simuló su compilación en local; no se ha probado en Netlify.
+- Todas las rutas son relativas y funcionan en la subcarpeta `/norden-landing/`.

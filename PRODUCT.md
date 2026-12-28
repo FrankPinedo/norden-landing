@@ -47,7 +47,7 @@ Inicio · Nosotros · Servicios · Proyectos · Proyecto destacado · Indicadore
 - WhatsApp (`wa.me`) es el único canal de conversión. Sin formularios, backend, base de datos ni analítica.
 - Número y mensajes centralizados en `src/config/site.js`; el número actual es ficticio.
 - Filtros de proyectos, visor de imágenes, planta interactiva, acordeón, contadores, menú móvil, volver arriba.
-- Publicación prevista en Netlify; la compilación también funciona bajo subcarpeta o dominio propio.
+- Publicación en GitHub Pages, bajo subcarpeta o dominio propio.
 - Idioma: español neutro.
 
 ## Brand Commitments

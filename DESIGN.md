@@ -101,11 +101,11 @@ Mineral y cálida; el color intenso lo ponen las fotografías.
 
 ## Layout
 
-Doce columnas desde 768 px; una en móvil. Puntos de corte: 640, 768, 1024, 1100 (cabecera completa) y 1700 (crece todo el sistema al 112,5 %). Márgenes `clamp(1.25rem, 4vw, 5rem)`. Base de 8 px.
+Doce columnas desde 768 px; una en móvil. Puntos de corte: 640, 768, 1024, 1100 (cabecera completa) y 1700 (crece todo el sistema al 112,5 %). Márgenes `clamp(1.25rem, 4vw, 5rem)`. En móvil y tableta las fotos respetan los mismos márgenes que el texto; solo desde 1024 px algunas salen al borde. Base de 8 px.
 
 ## Elevation & Depth
 
-Sin sombras. La profundidad sale del cambio de campo y de la foto de portada, que baja sobre la sección siguiente.
+Sin sombras. La profundidad sale del cambio de campo de color.
 
 ## Shapes
 

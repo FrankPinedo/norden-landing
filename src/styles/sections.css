@@ -1,6 +1,6 @@
 /* ========== Hero ==========
  * Dos columnas que no se pisan: titular a la izquierda, fotografía a sangre bajo la cabecera.
- * La foto baja sobre la sección siguiente y cose las dos.
+ * La foto termina exactamente donde termina la sección.
  */
 .hero {
   position: relative;
@@ -13,7 +13,7 @@
 .hero__photo {
   order: 1;
   overflow: hidden;
-  margin: 2.25rem calc(var(--gutter) * -1) calc(var(--s4) * -1) 16vw;
+  margin: 2.25rem calc(var(--gutter) * -1) 0;
 }
 .hero__photo img {
   height: min(100vw, 62svh);
@@ -65,7 +65,7 @@
   .hero__photo {
     position: relative;
     grid-area: 1 / 2 / 4 / 3;
-    margin: 0 0 calc(clamp(2.5rem, 7svh, 5rem) * -1 - var(--s4));
+    margin: 0 0 calc(clamp(2.5rem, 7svh, 5rem) * -1);
   }
   .hero__photo picture {
     position: absolute;
@@ -81,17 +81,12 @@
 .about {
   display: grid;
   gap: var(--s4) var(--gap);
-  padding-top: calc(var(--s7) + var(--s4));
 }
 .about__text {
   display: grid;
   gap: var(--s2);
   font-size: var(--fs-lead);
   line-height: 1.55;
-}
-.about__photo {
-  margin-left: calc(var(--gutter) * -1);
-  margin-right: 16vw;
 }
 .about__photo img {
   aspect-ratio: 1;
@@ -125,7 +120,6 @@
   .about__photo {
     grid-column: 1 / 6;
     grid-row: 2 / 4;
-    margin-right: 0;
   }
   .about__photo img {
     height: 100%;
@@ -137,6 +131,9 @@
   }
 }
 @media (min-width: 1024px) {
+  .about__photo {
+    margin-left: calc(var(--gutter) * -1);
+  }
   .about__title {
     grid-column: 1 / 8;
   }
@@ -213,14 +210,6 @@
   left: -0.95em;
   color: var(--terracotta);
 }
-@media (max-width: 767px) {
-  .service__photo {
-    width: calc(100% + var(--gutter));
-  }
-  .service:nth-child(odd) .service__photo {
-    margin-left: calc(var(--gutter) * -1);
-  }
-}
 @media (min-width: 768px) {
   .services__head {
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -244,10 +233,6 @@
   }
   .service:nth-child(1) {
     grid-column: 1 / 8;
-    margin-left: calc(var(--gutter) * -1);
-  }
-  .service:nth-child(1) > :not(.service__photo) {
-    margin-left: var(--gutter);
   }
   .service:nth-child(2) {
     grid-column: 8 / 13;
@@ -259,10 +244,16 @@
   }
   .service:nth-child(4) {
     grid-column: 6 / 13;
-    margin-right: calc(var(--gutter) * -1);
   }
-  .service:nth-child(4) > :not(.service__photo) {
-    margin-right: var(--gutter);
+}
+/* Solo con pantalla ancha las fotos salen al borde: en móvil y tableta van centradas */
+@media (min-width: 1024px) {
+  .service:nth-child(1) .service__photo {
+    width: calc(100% + var(--gutter));
+    margin-left: calc(var(--gutter) * -1);
+  }
+  .service:nth-child(4) .service__photo {
+    width: calc(100% + var(--gutter));
   }
 }
 

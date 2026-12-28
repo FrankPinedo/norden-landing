@@ -27,6 +27,17 @@ for (const [width, height] of WIDTHS) {
       return { pisa: t.right > p.left && t.left < p.right && t.bottom > p.top && t.top < p.bottom, bajoCabecera: t.top < box('.header__bar').bottom, botonesFuera: box('.hero__actions').bottom > innerHeight, fotoVisible: p.top < innerHeight * 0.75 && p.height > 200 };
     });
     expect(hero).toEqual({ pisa: false, bajoCabecera: false, botonesFuera: false, fotoVisible: true });
+    // La foto del Hero acaba con su sección; en móvil y tableta las fotos de las tarjetas van centradas
+    const alineacion = await page.evaluate(() => {
+      const r = (e) => e.getBoundingClientRect();
+      const w = document.documentElement.clientWidth;
+      const photos = innerWidth < 640 ? '.hero__photo, .about__photo, .service__photo, .project__photo, .featured__exterior, .process__photo' : '#nada';
+      return {
+        pieHero: Math.round(r(document.querySelector('.hero__photo')).bottom - r(document.querySelector('.hero')).bottom),
+        descentradas: [...document.querySelectorAll(photos)].filter((e) => e.checkVisibility() && Math.abs(r(e).left - (w - r(e).right)) > 1).map((e) => e.className),
+      };
+    });
+    expect(alineacion).toEqual({ pieHero: 0, descentradas: [] });
     await scrollThrough(page);
     // Todas las fotos visibles cargan y ninguna entrada se queda a medias
     await expect.poll(() => page.$$eval('main img', (is) => is.filter((i) => i.checkVisibility() && i.getClientRects().length && !(i.complete && i.naturalWidth)).map((i) => i.alt || i.src))).toEqual([]);

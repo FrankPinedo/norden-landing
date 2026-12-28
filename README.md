@@ -1,8 +1,14 @@
 # NÓRDEN
 
+**[Ver la web](https://frankpinedo.github.io/norden-landing/)** · Proyecto de diseño web de [Frank Pinedo](https://frankpinedo.github.io/)
+
 Landing page de un estudio **ficticio** de arquitectura y diseño de interiores. Es una pieza de portafolio: los proyectos, lugares, cifras, testimonios y datos de contacto son inventados y la propia web lo indica.
 
 ![Portada en escritorio](docs/capturas/escritorio.webp)
+
+| Casa Umbral, con planta interactiva | Móvil |
+|---|---|
+| ![Sección Casa Umbral](docs/capturas/casa-umbral.webp) | ![Portada en móvil](docs/capturas/movil.webp) |
 
 ## Objetivos
 
@@ -76,23 +82,16 @@ Cubren navegación, menú móvil, enlaces, mensajes de WhatsApp, filtros, visor,
 
 Cierra `npm run preview` antes de probar: Vite admite una sola vista previa por proyecto.
 
-## Publicar en Netlify
+## Publicación
 
-La web **no está publicada**. La configuración está lista en [`netlify.toml`](netlify.toml):
+La web se publica en **GitHub Pages**. El flujo [`deploy.yml`](.github/workflows/deploy.yml) se ejecuta con cada cambio en `main`: pasa las pruebas, compila y publica. Si una prueba falla, no se publica nada. También rellena la URL canónica, la tarjeta para redes y el sitemap con la dirección real.
 
-| Ajuste | Valor |
-|---|---|
-| Comando | `npm run build` |
-| Carpeta | `dist` |
-| Node | 22 |
+Para publicar una copia propia: en **Settings → Pages → Source**, elige **GitHub Actions**.
 
-1. Sube el repositorio a GitHub, GitLab o Bitbucket.
-2. En Netlify, **Add new project → Import an existing project** y elige el repositorio. No hay que rellenar nada más.
-3. Netlify indica la dirección del sitio durante la compilación, y con ella se generan la URL canónica, la tarjeta para redes y el sitemap.
+Otras opciones:
 
-En otro alojamiento: `SITE_URL=https://tudominio.com npm run build` y sube `dist/`.
-
-El flujo [`pruebas.yml`](.github/workflows/pruebas.yml) ejecuta las pruebas en GitHub en cada cambio. No publica nada.
+- **Netlify:** importa el repositorio; [`netlify.toml`](netlify.toml) ya define comando, carpeta y caché.
+- **Cualquier alojamiento estático:** `SITE_URL=https://tudominio.com npm run build` y sube `dist/`.
 
 ## Imágenes y licencias
 
