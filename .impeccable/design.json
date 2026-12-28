@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-28T17:30:00Z",
+  "title": "Design System: NÓRDEN",
+  "extensions": {
+    "colorMeta": {
+      "carbon": {
+        "role": "neutral",
+        "displayName": "Carbón",
+        "canonical": "#20211f"
+      },
+      "terracotta": {
+        "role": "primary",
+        "displayName": "Terracota",
+        "canonical": "#a66b50"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "canonical": "#f7f6f2"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Portada y llamada final."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Un título por sección."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Entradas y respuestas"
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.77, 0, 0.175, 1)",
+        "purpose": "Movimiento en pantalla"
+      },
+      {
+        "name": "fast",
+        "value": "180ms",
+        "purpose": "Estados"
+      },
+      {
+        "name": "base",
+        "value": "320ms",
+        "purpose": "Interfaz"
+      },
+      {
+        "name": "slow",
+        "value": "900ms",
+        "purpose": "Entradas"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "header",
+        "value": "1100px"
+      },
+      {
+        "name": "xl",
+        "value": "1700px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón sólido",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "Acción principal.",
+      "html": "<button class=\"ds-btn\">Explorar proyectos</button>",
+      "css": ".ds-btn{min-height:56px;padding:12px 28px;border:0;background:#20211f;color:#f7f6f2;font:500 17px/1.2 'Schibsted Grotesk',Arial,sans-serif}.ds-btn:hover{background:#8a4e35}.ds-btn:focus-visible{outline:2px solid #8a4e35;outline-offset:4px}.ds-btn:active{transform:scale(.98)}"
+    },
+    {
+      "name": "Botón claro",
+      "kind": "button",
+      "refersTo": "button-light",
+      "description": "Acción sobre fondo oscuro.",
+      "html": "<button class=\"ds-btn-l\">Conversar sobre este proyecto</button>",
+      "css": ".ds-btn-l{min-height:56px;padding:12px 28px;border:0;background:#f7f6f2;color:#20211f;font:500 17px/1.2 'Schibsted Grotesk',Arial,sans-serif}.ds-btn-l:hover{background:#d9a489}.ds-btn-l:focus-visible{outline:2px solid #d9a489;outline-offset:4px}.ds-btn-l:active{transform:scale(.98)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "La luz como primer material",
+    "overview": "La página se comporta como una habitación por la que avanza el sol. La luz aparece como franjas inclinadas en la portada, en el menú y al pasar sobre un botón o una foto. El resto es silencio: papel, carbón y fotografía grande.",
+    "keyCharacteristics": [
+      "Retícula asimétrica con fotos que llegan al borde de la pantalla.",
+      "Tres campos de color por sección, sin tarjetas ni contenedores.",
+      "Dibujo de arquitecto como única ilustración: planta, croquis, escala y norte."
+    ],
+    "rules": [
+      {
+        "name": "The Reading Ink Rule",
+        "body": "El gris #77766f y la terracota #a66b50 no llegan a 4,5:1 sobre papel. No se usan en texto pequeño; para leer están sus tintas oscuras.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do dejar que cada sección tenga una composición distinta.",
+      "Do respetar `prefers-reduced-motion`: quedan los fundidos, desaparecen los desplazamientos.",
+      "Do señalar todo contenido ficticio junto al propio contenido."
+    ],
+    "donts": [
+      "Don't añadir tarjetas, sombras, degradados llamativos ni iconos decorativos.",
+      "Don't poner antetítulos en mayúsculas sobre los títulos.",
+      "Don't usar una segunda fuente serif ni más acentos que la terracota."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "904804155a42ed3f9446069a8cf2b72022b5e7ffefef57dcafefeca4f1529eb4"
+  }
+}
