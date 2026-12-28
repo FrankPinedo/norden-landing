@@ -10,7 +10,7 @@ Landing page de un estudio **ficticio** de arquitectura y diseño de interiores.
 - Llevar al visitante a una conversación de WhatsApp con un mensaje ya escrito según el servicio o proyecto que le interesó.
 - Funcionar igual de bien en móvil y escritorio, con teclado, con movimiento reducido y sin JavaScript.
 
-La idea que ordena el diseño es «la luz como primer material»: franjas de sol en la portada, una aguja de norte como tilde de la Ó y una planta interactiva que muestra desde dónde se mira cada foto.
+La idea que ordena el diseño es «la luz como primer material»: fotografías elegidas por cómo entra el sol, una aguja de norte como tilde de la Ó y una planta interactiva que muestra desde dónde se mira cada foto.
 
 ## Tecnologías
 
@@ -63,7 +63,7 @@ tests/               Pruebas de Playwright
 docs/                Investigación, imágenes y auditoría
 ```
 
-Para cambiar textos o proyectos basta con editar `src/data`.
+Para cambiar textos o proyectos basta con editar `src/data`. Las cifras de la página se calculan solas a partir de la galería.
 
 ## Pruebas
 
@@ -76,15 +76,23 @@ Cubren navegación, menú móvil, enlaces, mensajes de WhatsApp, filtros, visor,
 
 Cierra `npm run preview` antes de probar: Vite admite una sola vista previa por proyecto.
 
-## Publicar en GitHub Pages
+## Publicar en Netlify
 
-1. Crea un repositorio en GitHub y sube la rama `main`.
-2. En **Settings → Pages → Source**, elige **GitHub Actions**.
-3. El flujo [`deploy.yml`](.github/workflows/deploy.yml) prueba, compila y publica. También rellena la URL canónica, la tarjeta para redes y el sitemap con la dirección real.
+La web **no está publicada**. La configuración está lista en [`netlify.toml`](netlify.toml):
 
-En `usuario.github.io/repositorio/` los buscadores solo leen el `robots.txt` de la raíz del dominio, así que el de este proyecto tiene efecto cuando se usa un dominio propio.
+| Ajuste | Valor |
+|---|---|
+| Comando | `npm run build` |
+| Carpeta | `dist` |
+| Node | 22 |
+
+1. Sube el repositorio a GitHub, GitLab o Bitbucket.
+2. En Netlify, **Add new project → Import an existing project** y elige el repositorio. No hay que rellenar nada más.
+3. Netlify indica la dirección del sitio durante la compilación, y con ella se generan la URL canónica, la tarjeta para redes y el sitemap.
 
 En otro alojamiento: `SITE_URL=https://tudominio.com npm run build` y sube `dist/`.
+
+El flujo [`pruebas.yml`](.github/workflows/pruebas.yml) ejecuta las pruebas en GitHub en cada cambio. No publica nada.
 
 ## Imágenes y licencias
 
@@ -97,4 +105,6 @@ En otro alojamiento: `SITE_URL=https://tudominio.com npm run build` y sube `dist
 - [`PRODUCT.md`](PRODUCT.md): público, objetivos y criterios.
 - [`DESIGN.md`](DESIGN.md): sistema de diseño.
 - [`docs/INVESTIGACION.md`](docs/INVESTIGACION.md): referencias visuales y sus límites.
-- [`docs/AUDITORIA.md`](docs/AUDITORIA.md): revisiones, correcciones y pendientes.
+- [`DESIGN_AUDIT.md`](DESIGN_AUDIT.md): auditoría previa a la segunda iteración.
+- [`FINAL_REVIEW.md`](FINAL_REVIEW.md): cambios, pruebas, rendimiento y pendientes actuales.
+- [`docs/AUDITORIA.md`](docs/AUDITORIA.md): crítica y auditoría de la primera versión.

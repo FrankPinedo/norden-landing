@@ -1,4 +1,6 @@
-# Crítica y auditoría
+# Crítica y auditoría de la primera versión
+
+> Documento histórico. El estado actual está en [`FINAL_REVIEW.md`](../FINAL_REVIEW.md).
 
 ⚠️ DEGRADED: single-context (los subagentes requieren petición expresa del usuario)
 

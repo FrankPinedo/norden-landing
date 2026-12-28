@@ -6,18 +6,18 @@
     "colorMeta": {
       "carbon": {
         "role": "neutral",
-        "displayName": "Carbón",
-        "canonical": "#20211f"
+        "displayName": "Charcoal",
+        "canonical": "#252522"
       },
       "terracotta": {
         "role": "primary",
-        "displayName": "Terracota",
-        "canonical": "#a66b50"
+        "displayName": "Terracotta",
+        "canonical": "#a36f54"
       },
       "paper": {
         "role": "neutral",
-        "displayName": "Papel",
-        "canonical": "#f7f6f2"
+        "displayName": "Ivory",
+        "canonical": "#f5f2ec"
       }
     },
     "typographyMeta": {
@@ -53,9 +53,9 @@
         "purpose": "Interfaz"
       },
       {
-        "name": "slow",
-        "value": "900ms",
-        "purpose": "Entradas"
+        "name": "open",
+        "value": "1100ms",
+        "purpose": "Entrada de la portada"
       }
     ],
     "breakpoints": [
@@ -88,7 +88,7 @@
       "refersTo": "button-solid",
       "description": "Acción principal.",
       "html": "<button class=\"ds-btn\">Explorar proyectos</button>",
-      "css": ".ds-btn{min-height:56px;padding:12px 28px;border:0;background:#20211f;color:#f7f6f2;font:500 17px/1.2 'Schibsted Grotesk',Arial,sans-serif}.ds-btn:hover{background:#8a4e35}.ds-btn:focus-visible{outline:2px solid #8a4e35;outline-offset:4px}.ds-btn:active{transform:scale(.98)}"
+      "css": ".ds-btn{min-height:52px;padding:12px 28px;border:0;background:#252522;color:#f5f2ec;font:500 17px/1.2 'Schibsted Grotesk',Arial,sans-serif}.ds-btn:hover{background:#80482f}.ds-btn:focus-visible{outline:2px solid #80482f;outline-offset:4px}.ds-btn:active{transform:scale(.98)}"
     },
     {
       "name": "Botón claro",
@@ -96,38 +96,39 @@
       "refersTo": "button-light",
       "description": "Acción sobre fondo oscuro.",
       "html": "<button class=\"ds-btn-l\">Conversar sobre este proyecto</button>",
-      "css": ".ds-btn-l{min-height:56px;padding:12px 28px;border:0;background:#f7f6f2;color:#20211f;font:500 17px/1.2 'Schibsted Grotesk',Arial,sans-serif}.ds-btn-l:hover{background:#d9a489}.ds-btn-l:focus-visible{outline:2px solid #d9a489;outline-offset:4px}.ds-btn-l:active{transform:scale(.98)}"
+      "css": ".ds-btn-l{min-height:52px;padding:12px 28px;border:0;background:#f5f2ec;color:#252522;font:500 17px/1.2 'Schibsted Grotesk',Arial,sans-serif}.ds-btn-l:hover{background:#e5ded3}.ds-btn-l:focus-visible{outline:2px solid #d3a089;outline-offset:4px}.ds-btn-l:active{transform:scale(.98)}"
     }
   ],
   "narrative": {
     "northStar": "La luz como primer material",
-    "overview": "La página se comporta como una habitación por la que avanza el sol. La luz aparece como franjas inclinadas en la portada, en el menú y al pasar sobre un botón o una foto. El resto es silencio: papel, carbón y fotografía grande.",
+    "overview": "La luz está en las fotografías, no dibujada encima. La página pone el campo en calma: marfil, arena y carbón, titulares grandes y fotos que llegan al borde.",
     "keyCharacteristics": [
-      "Retícula asimétrica con fotos que llegan al borde de la pantalla.",
+      "Retícula asimétrica: el texto y la foto se separan con claridad y no se pisan.",
       "Tres campos de color por sección, sin tarjetas ni contenedores.",
-      "Dibujo de arquitecto como única ilustración: planta, croquis, escala y norte."
+      "Dibujo de arquitecto como única ilustración: planta, croquis y norte."
     ],
     "rules": [
       {
         "name": "The Reading Ink Rule",
-        "body": "El gris #77766f y la terracota #a66b50 no llegan a 4,5:1 sobre papel. No se usan en texto pequeño; para leer están sus tintas oscuras.",
+        "body": "Stone (3,8:1) y Terracotta (3,8:1) no llegan a 4,5:1 sobre Ivory. No se usan en texto; para leer están sus tintas.",
         "section": "colors"
       }
     ],
     "dos": [
       "Do dejar que cada sección tenga una composición distinta.",
-      "Do respetar `prefers-reduced-motion`: quedan los fundidos, desaparecen los desplazamientos.",
-      "Do señalar todo contenido ficticio junto al propio contenido."
+      "Do mover solo lo que abre la portada o comunica un estado; en móvil no hay entradas.",
+      "Do señalar todo contenido ficticio junto al propio contenido.",
+      "Do calcular las cifras a partir de los datos."
     ],
     "donts": [
-      "Don't añadir tarjetas, sombras, degradados llamativos ni iconos decorativos.",
-      "Don't poner antetítulos en mayúsculas sobre los títulos.",
-      "Don't usar una segunda fuente serif ni más acentos que la terracota."
+      "Don't añadir tarjetas, sombras, degradados, franjas ni iconos decorativos.",
+      "Don't poner texto sobre una foto si no hay una zona lisa y medida.",
+      "Don't usar una segunda fuente serif ni más acentos que la terracotta."
     ]
   },
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "904804155a42ed3f9446069a8cf2b72022b5e7ffefef57dcafefeca4f1529eb4"
+    "digest": "061c50002544b3ba55d82410d2d30cafba4d97e501c65c7e14fbf69c5cf20ded"
   }
 }

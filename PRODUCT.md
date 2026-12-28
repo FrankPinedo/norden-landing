@@ -10,7 +10,7 @@ web
 
 ## Stack
 
-delegated: HTML estático generado con Vite, CSS propio y módulos ES sin librerías en el navegador. Se eligió porque GitHub Pages solo sirve estáticos, el contenido debe existir en el HTML (SEO y uso sin JavaScript) y nada en el proyecto justifica un framework.
+delegated: HTML estático generado con Vite, CSS propio y módulos ES sin librerías en el navegador. Se eligió porque un alojamiento estático solo sirve estáticos, el contenido debe existir en el HTML (SEO y uso sin JavaScript) y nada en el proyecto justifica un framework.
 
 ## Descripción del negocio
 
@@ -47,7 +47,7 @@ Inicio · Nosotros · Servicios · Proyectos · Proyecto destacado · Indicadore
 - WhatsApp (`wa.me`) es el único canal de conversión. Sin formularios, backend, base de datos ni analítica.
 - Número y mensajes centralizados en `src/config/site.js`; el número actual es ficticio.
 - Filtros de proyectos, visor de imágenes, planta interactiva, acordeón, contadores, menú móvil, volver arriba.
-- Publicación en GitHub Pages, bajo subcarpeta o dominio propio.
+- Publicación prevista en Netlify; la compilación también funciona bajo subcarpeta o dominio propio.
 - Idioma: español neutro.
 
 ## Brand Commitments
