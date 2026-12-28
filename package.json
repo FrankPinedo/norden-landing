@@ -1,0 +1,26 @@
+{
+  "name": "norden-landing",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "playwright test",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "images": "node scripts/optimize-images.mjs",
+    "brand": "node scripts/brand-assets.mjs",
+    "credits": "node scripts/image-credits.mjs",
+    "shots": "node scripts/shots.mjs"
+  },
+  "description": "Landing page de NÓRDEN, estudio ficticio de arquitectura e interiorismo",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@playwright/test": "^1.66.1",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.6"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  }
+}
