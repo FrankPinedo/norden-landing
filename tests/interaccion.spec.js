@@ -17,10 +17,11 @@ test('los filtros muestran solo la categoría elegida', async ({ page }) => {
 
 test('en móvil la galería empieza corta y se despliega', async ({ page }, info) => {
   test.skip(!isMobile(info), 'Solo móvil');
-  await expect(visibleCards(page)).toHaveCount(5);
+  await expect(visibleCards(page)).toHaveCount(4);
   await page.locator('[data-more]').click();
   await expect(visibleCards(page)).toHaveCount(9);
   await expect(page.locator('[data-more]')).toBeHidden();
+  await expect(page.locator('.project [data-open]').nth(4)).toBeFocused();
 });
 
 test('galería: abre, navega, respeta el filtro y cierra', async ({ page }) => {
@@ -29,9 +30,10 @@ test('galería: abre, navega, respeta el filtro y cierra', async ({ page }) => {
   const title = page.locator('[data-lightbox-title]');
   await page.locator('[data-filter="comercial"]').click();
   const trigger = page.locator('.project:visible [data-open]').first();
-  const name = await page.locator('.project:visible h3').first().textContent();
+  const name = await page.locator('.project:visible [data-open]').first().evaluate((b) => b.firstChild.textContent);
   await trigger.click();
   await expect(dialog).toBeVisible();
+  await expect(page.locator('[data-lightbox-next]')).toBeFocused();
   await expect(title).toHaveText(name);
   await expect(count).toHaveText(/^1 \/ \d+$/);
   await expect.poll(() => dialog.locator('img').evaluate((i) => i.complete && i.naturalWidth)).toBeGreaterThan(0);
@@ -66,6 +68,22 @@ test('galería: abre, navega, respeta el filtro y cierra', async ({ page }) => {
   expect(p, 'debe existir zona exterior donde pulsar').toBeTruthy();
   await page.mouse.click(p.x, p.y);
   await expect(dialog).toBeHidden();
+});
+
+test('toda la tarjeta abre el proyecto, también al pulsar la fotografía', async ({ page }) => {
+  const card = page.locator('[data-project="casa-prisma"]');
+  await card.locator('.project__photo').scrollIntoViewIfNeeded();
+  const box = await card.locator('.project__photo').boundingBox();
+  await page.mouse.click(box.x + box.width / 2, box.y + Math.min(box.height / 2, 120));
+  await expect(page.locator('[data-lightbox-title]')).toHaveText('Casa Prisma');
+  const text = await page.locator('[data-lightbox-wa]').evaluate((a) => new URL(a.href).searchParams.get('text'));
+  expect(text).toContain('Casa Prisma');
+});
+
+test('las cifras coinciden con la galería', async ({ page }) => {
+  const values = await page.$$eval('[data-count]', (els) => els.map((e) => +e.dataset.count));
+  const areas = await page.$$eval('.project .project__features', (uls) => uls.map((u) => parseInt(u.lastElementChild.textContent, 10)));
+  expect(values).toEqual([await page.locator('.project').count(), areas.reduce((a, b) => a + b, 0), await page.locator('.service').count()]);
 });
 
 test('la planta de Casa Umbral cambia la estancia', async ({ page }) => {

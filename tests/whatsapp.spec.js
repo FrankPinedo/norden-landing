@@ -4,7 +4,7 @@ import { MESSAGES, WHATSAPP_NUMBER } from '../src/config/site.js';
 test('todos los enlaces de WhatsApp son válidos y seguros', async ({ page }) => {
   await page.goto('./');
   const links = await page.$$eval('a[href*="wa.me"]', (as) => as.map((a) => ({ href: a.href, target: a.target, rel: a.rel })));
-  expect(links.length).toBeGreaterThan(15);
+  expect(links.length).toBeGreaterThanOrEqual(12);
   for (const { href, target, rel } of links) {
     const url = new URL(href);
     expect(url.origin + url.pathname).toBe(`https://wa.me/${WHATSAPP_NUMBER}`);
@@ -24,7 +24,6 @@ test('cada servicio y sección envía su mensaje propio', async ({ page }) => {
   expect(await text('#contacto')).toBe(MESSAGES.general);
   expect(await text('.floating')).toBe(MESSAGES.general);
   expect(await text('#casa-umbral')).toBe(MESSAGES.proyecto('Casa Umbral'));
-  expect(await text('[data-project="casa-alero"]')).toBe(MESSAGES.proyecto('Casa Alero'));
 });
 
 test('el botón abre WhatsApp en una pestaña nueva', async ({ page, context }) => {

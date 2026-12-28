@@ -8,7 +8,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   workers: process.env.CI ? 2 : 4,
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
-  use: { baseURL: `http://localhost:${PORT}/`, trace: 'retain-on-failure' },
+  use: { baseURL: `http://localhost:${PORT}/`, trace: 'on-first-retry' },
   // Compila y sirve la versión de producción. Cierra antes cualquier vista previa: en Windows bloquea dist.
   webServer: { command: 'npx vite build && npx vite preview', port: PORT, reuseExistingServer: !!process.env.REUSE },
   projects: [

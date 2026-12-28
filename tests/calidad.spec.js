@@ -17,10 +17,20 @@ for (const [width, height] of WIDTHS) {
     test.skip(isMobile(info), 'Los anchos se fijan aquí');
     await page.setViewportSize({ width, height });
     await page.goto('./');
+    // Hero: titular y foto no se pisan, y la oferta y los botones caben en la primera pantalla
+    const hero = await page.evaluate(() => {
+      const box = (s) => document.querySelector(s).getBoundingClientRect();
+      const range = document.createRange();
+      range.selectNodeContents(document.querySelector('.hero__title'));
+      const t = range.getBoundingClientRect();
+      const p = box('.hero__photo');
+      return { pisa: t.right > p.left && t.left < p.right && t.bottom > p.top && t.top < p.bottom, bajoCabecera: t.top < box('.header__bar').bottom, botonesFuera: box('.hero__actions').bottom > innerHeight, fotoVisible: p.top < innerHeight * 0.75 && p.height > 200 };
+    });
+    expect(hero).toEqual({ pisa: false, bajoCabecera: false, botonesFuera: false, fotoVisible: true });
     await scrollThrough(page);
     // Todas las fotos visibles cargan y ninguna entrada se queda a medias
     await expect.poll(() => page.$$eval('main img', (is) => is.filter((i) => i.checkVisibility() && i.getClientRects().length && !(i.complete && i.naturalWidth)).map((i) => i.alt || i.src))).toEqual([]);
-    await expect(page.locator('[data-reveal]:not(.is-in), [data-rise]:not(.is-in)')).toHaveCount(0);
+    await expect(page.locator('[data-reveal]:not(.is-in)')).toHaveCount(0);
 
     const report = await page.evaluate(() => {
       const w = document.documentElement.clientWidth;
@@ -29,6 +39,8 @@ for (const [width, height] of WIDTHS) {
       const boxes = [...document.querySelectorAll('main :is(h1,h2,h3,p,dt,dd)')].filter((e) => texts.includes(e) && !e.matches('.stats__value')).map((e) => {
         const range = document.createRange();
         range.selectNodeContents(e);
+        const hidden = e.querySelector('.sr-only');
+        if (hidden && e.contains(hidden)) range.setEndBefore(hidden); // el texto solo para lectores no ocupa sitio
         return { t: e.textContent.trim().slice(0, 30), e, r: range.getBoundingClientRect() };
       });
       const overlaps = [];
@@ -46,8 +58,6 @@ for (const [width, height] of WIDTHS) {
       };
     });
     expect(report).toEqual({ scroll: 0, body: 0, outside: [], overlaps: [] });
-    await page.evaluate(() => scrollTo(0, 0));
-    await page.screenshot({ path: info.outputPath(`${width}.png`), fullPage: true });
   });
 }
 
@@ -74,7 +84,7 @@ test('axe: sin infracciones WCAG 2.2 AA en página, menú y galería', async ({ 
 test('movimiento reducido: todo visible y sin animaciones de entrada', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./');
-  const hidden = await page.$$eval('[data-rise]', (els) => els.filter((e) => getComputedStyle(e).opacity !== '1').length);
+  const hidden = await page.$$eval('[data-reveal]', (els) => els.filter((e) => getComputedStyle(e).opacity !== '1').length);
   expect(hidden).toBe(0);
   expect(await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length)).toBe(0);
   await page.locator('[data-filter="residencial"]').click();
